@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7E8S3X0KH3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7E8S3X0KH3');
+</script>
+<script defer src="/assets/analytics.js"></script>
+<title>New to Hockey · Lynchburg Youth Hockey Association</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400&family=Barlow+Condensed:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ============ NEW TO HOCKEY PAGE (division page components) ============ */
+  .div-hero {
+    position: relative;
+    padding: 160px 48px 100px;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(6, 123, 63, 0.22), transparent 55%),
+      radial-gradient(ellipse at 15% 90%, rgba(19, 45, 28, 0.55), transparent 60%),
+      var(--ink);
+    overflow: hidden;
+  }
+  .div-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(115deg,
+        transparent 0, transparent 40px,
+        rgba(244, 241, 234, 0.015) 40px,
+        rgba(244, 241, 234, 0.015) 41px);
+    pointer-events: none;
+  }
+  .div-hero-inner {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+  .div-hero-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--athletic);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bone-mute);
+    margin-bottom: 36px;
+    transition: color 0.2s ease;
+  }
+  .div-hero-back:hover { color: var(--green-bright); }
+  .div-hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(64px, 9vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin: 16px 0 28px;
+    font-variation-settings: "opsz" 144;
+  }
+  .div-hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--green-bright);
+  }
+  .div-hero-lede {
+    font-family: var(--display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(22px, 2.5vw, 32px);
+    line-height: 1.35;
+    color: var(--bone-dim);
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-strip > div {
+    padding: 28px 24px;
+    border-right: 1px solid var(--rule);
+  }
+  .stat-strip > div:last-child { border-right: none; }
+  .stat-strip-label {
+    font-family: var(--athletic);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--bone-mute);
+    margin-bottom: 10px;
+  }
+  .stat-strip-value {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--bone);
+  }
+  .stat-strip-value a {
+    color: var(--bone);
+    border-bottom: 1px solid rgba(244, 241, 234, 0.35);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .stat-strip-value a:hover {
+    color: var(--green-bright);
+    border-bottom-color: var(--green-bright);
+  }
+
+  .div-section {
+    padding: 130px 48px;
+    position: relative;
+  }
+  .div-section.alt { background: var(--forest); }
+  .div-section.ink { background: var(--ink); }
+  .div-section-inner { max-width: 1280px; margin: 0 auto; }
+  .div-section-head { max-width: 900px; margin-bottom: 70px; }
+  .div-section-head h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-top: 18px;
+  }
+  .div-section-head h2 em {
+    font-style: italic;
+    color: var(--green-bright);
+    font-weight: 300;
+  }
+  .div-section-head p {
+    color: var(--bone-dim);
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 640px;
+    margin-top: 22px;
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .criteria-item {
+    padding: 48px 36px;
+    border-right: 1px solid var(--rule);
+  }
+  .criteria-item:last-child { border-right: none; }
+  .criteria-eyebrow {
+    font-family: var(--athletic);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 18px;
+  }
+  .criteria-item h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    letter-spacing: -0.015em;
+  }
+  .criteria-item p {
+    color: var(--bone-dim);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .criteria-item p a {
+    color: var(--green-bright);
+    border-bottom: 1px solid var(--green-bright);
+    transition: opacity 0.2s ease;
+  }
+  .criteria-item p a:hover { opacity: 0.75; }
+  .criteria-item .gear-meta {
+    margin-top: 14px;
+    font-family: var(--athletic);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bone-mute);
+  }
+
+  .steps {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    gap: 24px;
+  }
+  .step-num {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--green-bright);
+  }
+  .step-body h4 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+  }
+  .step-body p {
+    color: var(--bone-dim);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .step-meta {
+    font-family: var(--athletic);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bone-mute);
+    text-align: right;
+  }
+
+  .cost-card {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--ink) 100%);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 64px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cost-card::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(6, 123, 63, 0.18), transparent 65%);
+    filter: blur(50px);
+  }
+  .cost-card-inner { position: relative; }
+  .cost-card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+    letter-spacing: -0.02em;
+  }
+  .cost-card h3 em { font-style: italic; color: var(--green-bright); font-weight: 300; }
+  .cost-card p {
+    color: var(--bone-dim);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 620px;
+  }
+
+  .div-faq { display: grid; grid-template-columns: 1fr; }
+  .div-faq-item {
+    border-bottom: 1px solid var(--rule);
+    padding: 32px 0;
+  }
+  .div-faq-item:first-child { border-top: 1px solid var(--rule); }
+  .div-faq-item h4 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: -0.015em;
+  }
+  .div-faq-item p {
+    color: var(--bone-dim);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 780px;
+  }
+
+  .next-card {
+    background: linear-gradient(135deg, var(--green) 0%, var(--forest) 100%);
+    border-radius: 4px;
+    padding: 64px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .next-card-eyebrow {
+    font-family: var(--athletic);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    margin-bottom: 18px;
+  }
+  .next-card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .next-card h3 em { font-style: italic; font-weight: 300; }
+  .next-card p {
+    color: var(--bone-dim);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 540px;
+    margin: 0 auto 28px;
+  }
+  .next-card .btn-ghost {
+    border-color: rgba(244, 241, 234, 0.4);
+    background: rgba(244, 241, 234, 0.04);
+  }
+  .next-card .btn-ghost:hover {
+    background: rgba(244, 241, 234, 0.12);
+    border-color: var(--bone);
+  }
+
+  @media (max-width: 900px) {
+    .div-hero { padding: 110px 24px 70px; }
+    .div-hero h1 { font-size: clamp(48px, 12vw, 80px); }
+    .div-hero-lede { font-size: 18px; }
+    .div-section { padding: 70px 24px; }
+    .div-section-head { margin-bottom: 40px; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .criteria-item { border-right: none; border-bottom: 1px solid var(--rule); padding: 32px 24px; }
+    .criteria-item:last-child { border-bottom: none; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+    .stat-strip > div { border-bottom: 1px solid var(--rule); }
+    .stat-strip > div:nth-last-child(-n+2) { border-bottom: none; }
+    .step { grid-template-columns: 60px 1fr; gap: 16px; padding: 26px 0; }
+    .step-num { font-size: 40px; }
+    .step-meta { display: none; }
+    .step-body h4 { font-size: 21px; }
+    .cost-card { padding: 40px 26px; }
+    .next-card { padding: 48px 24px; }
+  }
+  @media (max-width: 480px) {
+    .div-hero { padding: 96px 18px 56px; }
+    .div-hero h1 { font-size: clamp(42px, 13vw, 64px); }
+    .div-hero-lede { font-size: 17px; }
+    .stat-strip { grid-template-columns: 1fr; }
+    .stat-strip > div { border-right: none; border-bottom: 1px solid var(--rule); }
+    .stat-strip > div:last-child { border-bottom: none; }
+    .div-section { padding: 56px 18px; }
+  }
+
+  .div-faq-item p a {
+    color: var(--green-bright);
+    border-bottom: 1px solid var(--green-bright);
+  }
+  .sub-head {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.015em;
+    margin: 64px 0 24px;
+  }
+  .gear-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+    margin-bottom: 28px;
+  }
+  .gear-list li {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .gear-list li:nth-child(3n) { border-right: none; }
+  @media (max-width: 900px) {
+    .gear-list { grid-template-columns: 1fr 1fr; }
+    .gear-list li:nth-child(3n) { border-right: 1px solid var(--rule); }
+    .gear-list li:nth-child(2n) { border-right: none; }
+    .gear-list li { padding: 18px 16px; font-size: 19px; }
+  }
+  @media (max-width: 480px) {
+    .gear-list { grid-template-columns: 1fr; }
+    .gear-list li, .gear-list li:nth-child(3n) { border-right: none; }
+  }
+</style>
+
+<link rel="stylesheet" href="/styles.css?v=20260606-navbridge" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Lynchburg Youth Hockey Association" />
+<meta property="og:title" content="New to Hockey · Lynchburg Youth Hockey" />
+<meta property="og:description" content="A first-timer's guide for hockey parents in Lynchburg. Where your child starts, what gear they need, what it costs, and how to sign up." />
+<meta property="og:url" content="https://lynchburgyouthhockey.com/new-to-hockey/" />
+<meta property="og:image" content="https://lynchburgyouthhockey.com/assets/social-preview.webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://lynchburgyouthhockey.com/assets/social-preview.webp" />
+<meta name="twitter:image:alt" content="Lynchburg Youth Hockey Hill City Coyotes social preview" />
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nav-brand">
+    <img src="/assets/coyote-mark.webp" alt="Lynchburg Coyotes" />
+    <span>Lynchburg</span>
+    <span>Coyotes</span>
+  </a>
+  <div class="nav-links" id="primary-nav">
+    <div class="nav-item nav-has-dropdown">
+      <a href="/#programs" class="nav-link-main">Programs</a>
+      <div class="nav-dropdown" aria-label="Programs submenu">
+      <a href="/new-to-hockey/">New to Hockey</a>
+      <a href="/learn-to-play/">Learn to Play</a>
+      <a href="/mites/">Mites (U8)</a>
+      <a href="/squirts/">Squirts (U10)</a>
+      <a href="/peewee/">Peewee (U12)</a>
+      <a href="/bantams/">Bantams (U14)</a>
+      <a href="/u16/">U16</a>
+      </div>
+    </div>
+    <div class="nav-item nav-has-dropdown">
+      <a href="/about/" class="nav-link-main">About</a>
+      <div class="nav-dropdown" aria-label="About submenu">
+      <a href="/board/">Board</a>
+      <a href="/bylaws/">Bylaws</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <a href="/about/">Our Story</a>
+      </div>
+    </div>
+    <a href="/ice-time/">Ice Time</a>
+    <a href="/updates/">Updates</a>
+    <a href="https://shop.lynchburgyouthhockey.com/">Shop</a>
+  </div>
+  <a href="/#register" class="nav-cta">Register</a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="div-hero">
+  <div class="div-hero-inner">
+    <a href="/" class="div-hero-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+    <div class="section-label">For First-Time Hockey Parents</div>
+    <h1>New to hockey.<br/><em>What to know first.</em></h1>
+    <p class="div-hero-lede">
+      You don't need a hockey background to get your child started. This page covers where your child fits, what gear they need, what it costs, and how to sign up.
+    </p>
+
+    <div class="hero-cta-row">
+      <a href="#where-to-start" class="btn-primary">
+        Where to Start
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#gear" class="btn-ghost">Gear Guide</a>
+    </div>
+  </div>
+</section>
+
+<section class="div-section alt" id="where-to-start">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 01</div>
+      <h2>Where does <em>my child start?</em></h2>
+      <p>It depends on two things: whether your child can skate yet, and how old they are.</p>
+    </div>
+
+    <div class="criteria-grid reveal">
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Not Skating Yet</div>
+        <h3>Learn to Skate</h3>
+        <p>If your child can't yet stand and move on skates without help, start here. <a href="https://libertyclubsports.com/sports/2023/11/14/lahaye-ice-center/" target="_blank" rel="noopener">Learn to Skate at LaHaye Ice Center</a> comes before any LYHA program.</p>
+        <p style="margin-top: 12px;">Public skate is another way to get comfortable on the ice. See <a href="/ice-time/">Ice Time</a>.</p>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Skating, New to Hockey</div>
+        <h3>Learn to Play</h3>
+        <p>For ages 4 to 8. Your child can stand and move on skates without help but has never played hockey. No hockey experience needed.</p>
+        <p style="margin-top: 12px;">Each session runs eight Saturdays at LaHaye. <a href="/learn-to-play/">See Learn to Play</a>.</p>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Ready for a Team</div>
+        <h3>Mites and up</h3>
+        <p>After Learn to Play, children join a team by age, starting with Mites. Older children who already skate start with the team for their age group. Peewee and older have tryouts.</p>
+        <p style="margin-top: 12px;">Not sure where your child fits? <a href="/contact/">Ask us</a> and we'll tell you.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Programs by age.</h3>
+    <div class="stat-strip reveal">
+      <div>
+        <div class="stat-strip-label">Ages 4 to 8</div>
+        <div class="stat-strip-value"><a href="/learn-to-play/">Learn to Play</a></div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Ages 6 to 8</div>
+        <div class="stat-strip-value"><a href="/mites/">Mites (U8)</a></div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Ages 9 to 10</div>
+        <div class="stat-strip-value"><a href="/squirts/">Squirts (U10)</a></div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Ages 11 to 12</div>
+        <div class="stat-strip-value"><a href="/peewee/">Peewee (U12)</a></div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Ages 13 to 14</div>
+        <div class="stat-strip-value"><a href="/bantams/">Bantams (U14)</a></div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Ages 15 to 16</div>
+        <div class="stat-strip-value"><a href="/u16/">U16</a></div>
+      </div>
+    </div>
+
+    <p class="reveal" style="color: var(--bone-dim); font-size: 16px; line-height: 1.7; margin-top: 36px; max-width: 760px;">
+      Age is counted at the start of the season and follows USA Hockey birth years. If your child is on a border year, email us and we'll help you decide.
+    </p>
+  </div>
+</section>
+
+<section class="div-section ink" id="gear">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 02</div>
+      <h2>What your child <em>needs to wear.</em></h2>
+      <p>Full hockey equipment is required from the first practice. Gear is the biggest first-time cost in hockey, so ask us about donated gear before you buy anything new.</p>
+    </div>
+
+    <ul class="gear-list reveal">
+      <li>Helmet with cage</li>
+      <li>Neck guard</li>
+      <li>Shoulder pads</li>
+      <li>Elbow pads</li>
+      <li>Gloves</li>
+      <li>Hockey pants</li>
+      <li>Shin guards</li>
+      <li>Skates</li>
+      <li>Stick</li>
+    </ul>
+
+    <p class="reveal" style="color: var(--bone-dim); font-size: 16px; line-height: 1.7; max-width: 760px;">
+      The jersey is covered by registration. A full gear list comes with your welcome email.
+    </p>
+
+    <h3 class="sub-head reveal">Where to get it.</h3>
+    <div class="criteria-grid reveal">
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">First Choice</div>
+        <h3>LYHA donated gear</h3>
+        <p>We sometimes have donated used equipment for sale. Skates, helmets, pads. When gear is available, you can buy it with a donation to LYHA. We can't promise sizes or stock, so ask before buying anything new.</p>
+        <div class="gear-meta">By donation &middot; Availability varies</div>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Used Gear</div>
+        <h3>Play It Again Sports</h3>
+        <p>The Roanoke store often has good prices on used youth hockey gear, including skates, helmets, and pads. A good first stop before you know if hockey sticks. Bring your child so they can try on skates in person.</p>
+        <p style="margin-top: 12px;"><a href="https://playitagainsports.com/locations/roanoke-va/" target="_blank" rel="noopener">playitagainsports.com</a></p>
+        <div class="gear-meta">~ 1 hour from Lynchburg</div>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">New Gear</div>
+        <h3>Pure Hockey</h3>
+        <p>The closest store for brand-new hockey equipment. Located in Morrisville, just outside Raleigh. The staff there can fit your child properly. Worth the drive when your child is ready for properly fitted gear.</p>
+        <p style="margin-top: 12px;"><a href="https://www.purehockey.com/storelocator.aspx?mkt_id=27" target="_blank" rel="noopener">purehockey.com</a></p>
+        <div class="gear-meta">~ 3 hours from Lynchburg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div-section alt" id="cost">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 03</div>
+      <h2>What it <em>costs.</em></h2>
+    </div>
+
+    <div class="cost-card reveal">
+      <div class="cost-card-inner">
+        <h3>Cost should not <em>be the reason a Lynchburg kid can't play.</em></h3>
+        <p>Fees vary by program. For example, the 2026-27 Mites season costs $700, plus USA Hockey registration ($66). Gear and travel to away games are separate. Email us and we'll tell you what your child's program costs.</p>
+        <p>We offer financial aid for families who need it. Ask any board member. The conversation is confidential.</p>
+        <div class="hero-cta-row" style="margin-bottom: 0;">
+          <a href="#contact-form" class="btn-primary">
+            Ask About Cost
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div-section ink" id="sign-up">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 04</div>
+      <h2>How signing up <em>works.</em></h2>
+      <p>The next opportunity to play is Spring House League. More details are coming soon. Learn to Play runs in sessions, and its current dates are posted in <a href="/learn-to-play/#session-updates" style="color: var(--green-bright); border-bottom: 1px solid var(--green-bright);">Session Updates</a>.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h4>Contact us</h4>
+          <p>Email us or use the contact form. Tell us your child's age and whether they can skate. We'll tell you where they fit.</p>
+        </div>
+        <div class="step-meta">5 min</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h4>Complete registration</h4>
+          <p>We send you the current registration link for your child's program. Links change every season, so we send it directly. Every player also needs a USA Hockey registration at <a href="https://www.usahockeyregistration.com/" target="_blank" rel="noopener" style="color: var(--green-bright); border-bottom: 1px solid var(--green-bright);">usahockeyregistration.com</a>.</p>
+        </div>
+        <div class="step-meta">~ 10 min</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h4>First day</h4>
+          <p>We send a welcome note with the schedule, a gear list, and how to ask about donated gear.</p>
+        </div>
+        <div class="step-meta">At LaHaye</div>
+      </div>
+    </div>
+
+    <div class="hero-cta-row" style="margin-top: 56px;">
+      <a href="/contact/" class="btn-primary">
+        Email Us to Get Started
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="div-section alt" id="terms">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 05</div>
+      <h2>Hockey words, <em>in plain English.</em></h2>
+      <p>The terms you'll hear at the rink in your first season.</p>
+    </div>
+
+    <div class="div-faq reveal">
+      <div class="div-faq-item">
+        <h4>U8, U10, U12, and so on</h4>
+        <p>Age groups. U8 means eight and under. You will also see it written 8U. LYHA uses the traditional names too: Mites (U8), Squirts (U10), Peewee (U12), and Bantams (U14).</p>
+      </div>
+      <div class="div-faq-item">
+        <h4>House hockey and travel hockey</h4>
+        <p>House hockey is built around practice and development. Travel hockey adds a regular schedule of games against other clubs, with away weekends. At LYHA, travel hockey starts at Peewee, ages 11 to 12.</p>
+      </div>
+      <div class="div-faq-item">
+        <h4>Jamboree</h4>
+        <p>How the youngest teams play games. Several teams meet at one rink for about three hours. The ice is split into zones, and teams play short 4 v 4 games. Mites play five to seven jamborees a season.</p>
+      </div>
+      <div class="div-faq-item">
+        <h4>Tryouts</h4>
+        <p>Learn to Play, Mites, and Squirts have no tryouts. Peewee, Bantams, and U16 hold tryouts at LaHaye in mid to late April.</p>
+      </div>
+      <div class="div-faq-item">
+        <h4>Learn to Skate and Learn to Play</h4>
+        <p>Two different things. Learn to Skate teaches skating and is offered at LaHaye Ice Center. <a href="/learn-to-play/">Learn to Play</a> is LYHA's program for children who can already skate and want to learn hockey.</p>
+      </div>
+      <div class="div-faq-item">
+        <h4>Public skate, stick and puck, open hockey</h4>
+        <p>Drop-in ice times at the rink, outside of any program. Public skate is skating only, with rental skates available. The <a href="/ice-time/">Ice Time</a> page explains each one and what to bring.</p>
+      </div>
+      <div class="div-faq-item">
+        <h4>USA Hockey and PVAHA</h4>
+        <p>USA Hockey is the sport's national governing body. PVAHA is the Potomac Valley Amateur Hockey Association. LYHA is affiliated with both, and every player needs a USA Hockey registration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div-section ink">
+  <div class="div-section-inner">
+    <div class="next-card reveal">
+      <div class="next-card-eyebrow">Before You Sign Up</div>
+      <h3>Get on the ice <em>first.</em></h3>
+      <p>Most kids skate a few public sessions before joining a program. The Ice Time page explains where to go and what to expect.</p>
+      <a href="/ice-time/" class="btn-ghost">See Ice Time</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="final-cta-inner reveal">
+    <div class="section-label section-label-center" style="justify-content: center;">Still Have a Question?</div>
+    <h2>The fastest way to <em>get an answer</em> is to ask.</h2>
+    <p>Tell us your child's age and whether they skate yet. A board member will reply.</p>
+    <div class="hero-cta-row" style="justify-content: center;">
+      <a href="/faq/" class="btn-ghost">Browse the General FAQ</a>
+    </div>
+    <div class="contact-form-embed" id="contact-form">
+      <iframe
+        src="https://lyha-contact.netlify.app"
+        width="100%"
+        height="600"
+        frameborder="0"
+        loading="lazy"
+        title="Contact Lynchburg Youth Hockey"
+      >
+        <a href="https://lyha-contact.netlify.app">Contact Lynchburg Youth Hockey</a>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="/assets/coyote-mark.webp" alt="Lynchburg Coyotes" />
+      <p>
+        Lynchburg Youth Hockey Association &middot; Hill City Coyotes. A 501(c)(3) nonprofit committed to ice hockey, character, and community in Central Virginia.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <ul>
+        <li><a href="/new-to-hockey/">New to Hockey</a></li>
+        <li><a href="/learn-to-play/">Learn to Play</a></li>
+        <li><a href="/mites/">Mites (U8)</a></li>
+        <li><a href="/squirts/">Squirts (U10)</a></li>
+        <li><a href="/peewee/">Peewee (U12)</a></li>
+        <li><a href="/bantams/">Bantams (U14)</a></li>
+        <li><a href="/u16/">U16</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="/about/">Our Story</a></li>
+        <li><a href="/ice-time/">Ice Time</a></li>
+        <li><a href="/updates/">Updates</a></li>
+        <li><a href="/board/">Our Board</a></li>
+        <li><a href="/bylaws/">Bylaws</a></li>
+        <li><a href="/faq/">FAQs</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Affiliations</h5>
+      <ul>
+        <li>USA Hockey</li>
+        <li><a href="https://www.pvaha.org/" target="_blank" rel="noopener">PVAHA</a></li>
+        <li>Home: <a href="https://libertyclubsports.com/sports/2023/11/14/lahaye-ice-center/" target="_blank" rel="noopener">LaHaye Ice Center</a></li>
+        <li>501(c)(3) Nonprofit</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2026 Lynchburg Youth Hockey Association. All Rights Reserved.</div>
+    <div>P.O. Box 10471 &middot; Lynchburg, VA 24506</div>
+    <div class="footer-credit">Website by <a href="https://www.nxtlvl-digital.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">NXTLVL-Digital</a></div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  (function () {
+    const nav = document.querySelector('.nav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (!nav || !toggle) return;
+    const setOpen = (open) => {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.querySelectorAll('.nav-links a, .nav-cta').forEach(link => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && nav.classList.contains('open')) setOpen(false);
+    });
+  })();
+</script>
+
+</body>
+</html>

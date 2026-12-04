@@ -190,15 +190,6 @@
     transition: opacity 0.2s ease;
   }
   .criteria-item p a:hover { opacity: 0.75; }
-  .criteria-item .gear-meta {
-    margin-top: 14px;
-    font-family: var(--athletic);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--bone-mute);
-  }
 
   .steps {
     display: grid;
@@ -356,48 +347,6 @@
     max-width: 780px;
   }
 
-  .next-card {
-    background: linear-gradient(135deg, var(--green) 0%, var(--forest) 100%);
-    border-radius: 4px;
-    padding: 64px 48px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .next-card-eyebrow {
-    font-family: var(--athletic);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--bone-dim);
-    margin-bottom: 18px;
-  }
-  .next-card h3 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(28px, 3.5vw, 44px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-  .next-card h3 em { font-style: italic; font-weight: 300; }
-  .next-card p {
-    color: var(--bone-dim);
-    font-size: 16px;
-    line-height: 1.6;
-    max-width: 540px;
-    margin: 0 auto 28px;
-  }
-  .next-card .btn-ghost {
-    border-color: rgba(244, 241, 234, 0.4);
-    background: rgba(244, 241, 234, 0.04);
-  }
-  .next-card .btn-ghost:hover {
-    background: rgba(244, 241, 234, 0.12);
-    border-color: var(--bone);
-  }
-
   .mites-gallery-section {
     padding: 110px 48px;
     background:
@@ -504,7 +453,6 @@
     .step-meta { display: none; }
     .step-body h4 { font-size: 21px; }
     .cost-card { padding: 40px 26px; }
-    .next-card { padding: 48px 24px; }
     .mites-gallery-section { padding: 70px 24px; }
     .mites-gallery-grid { grid-auto-rows: 170px; }
     .lightbox-prev { left: 10px; }
@@ -523,10 +471,11 @@
     .stat-strip > div:last-child { border-bottom: none; }
     .div-section { padding: 56px 18px; }
     .mites-gallery-section { padding: 56px 18px; }
-    .coach-doc-viewer-frame { height: 500px; }
+    .coach-meta > div { border-right: none; border-bottom: 1px solid var(--rule); }
+    .coach-meta > div:last-child { border-bottom: none; }
   }
 
-  /* ============ COACH META + DOC VIEWER ============ */
+  /* ============ COACH META, LAYOUT, QUOTE ============ */
   .coach-meta {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -556,73 +505,36 @@
     line-height: 1.35;
   }
 
-  .coach-doc-viewer { width: 100%; margin-top: 8px; }
-  .coach-doc-viewer-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  .coach-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
     align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    background: var(--forest);
-    border: 1px solid var(--rule);
-    border-bottom: none;
-    border-radius: 4px 4px 0 0;
   }
-  .coach-doc-viewer-bar-title {
-    font-family: var(--athletic);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .coach-quote p {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(19px, 1.9vw, 24px);
+    line-height: 1.5;
     color: var(--bone);
+    margin-bottom: 20px;
+    max-width: 720px;
   }
-  .coach-doc-viewer-bar-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn-pdf {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .coach-quote cite {
     font-family: var(--athletic);
+    font-style: normal;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--bone);
-    border: 1px solid var(--rule);
-    background: transparent;
-    padding: 6px 14px;
-    border-radius: 3px;
-    text-decoration: none;
-    transition: background 0.2s ease, border-color 0.2s ease;
-    cursor: pointer;
+    color: var(--bone-mute);
   }
-  .btn-pdf:hover {
-    background: rgba(244, 241, 234, 0.06);
-    border-color: var(--bone);
-  }
-  .btn-pdf svg { flex-shrink: 0; }
-  .coach-doc-viewer-frame {
-    width: 100%;
-    height: 800px;
-    border: 1px solid var(--rule);
-    border-radius: 0 0 4px 4px;
-    background: #fff;
-  }
-  .coach-doc-fallback {
-    display: block;
-    padding: 20px 24px;
-    background: var(--forest);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    font-family: var(--body);
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--bone-dim);
-    margin-top: 16px;
-  }
-  .coach-doc-fallback a {
+  .div-faq-item p a {
     color: var(--green-bright);
     border-bottom: 1px solid var(--green-bright);
+  }
+  @media (max-width: 900px) {
+    .coach-layout { grid-template-columns: 1fr; gap: 36px; }
   }
 </style>
 
@@ -632,7 +544,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Lynchburg Youth Hockey Association" />
 <meta property="og:title" content="Mites (U8) · Lynchburg Youth Hockey" />
-<meta property="og:description" content="Mites is the youngest travel division at LYHA. Children ages 6 to 8 learn the game and compete in the Potomac Valley region." />
+<meta property="og:description" content="8U Mites at Lynchburg Youth Hockey. Coaches, practice schedule, jamborees, jerseys, and cost for the 2026-27 season." />
 <meta property="og:url" content="https://lynchburgyouthhockey.com/mites/" />
 <meta property="og:image" content="https://lynchburgyouthhockey.com/assets/social-preview.webp" />
 <meta property="og:image:width" content="1200" />
@@ -653,6 +565,7 @@
     <div class="nav-item nav-has-dropdown">
       <a href="/#programs" class="nav-link-main">Programs</a>
       <div class="nav-dropdown" aria-label="Programs submenu">
+      <a href="/new-to-hockey/">New to Hockey</a>
       <a href="/learn-to-play/">Learn to Play</a>
       <a href="/mites/">Mites (U8)</a>
       <a href="/squirts/">Squirts (U10)</a>
@@ -695,7 +608,7 @@
 
     <div class="hero-cta-row" style="margin-bottom: 64px;">
       <a href="#sign-up" class="btn-primary">
-        Register for 2026-27
+        How to Join
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
       <a href="#contact-coach" class="btn-ghost">Talk to a Coach</a>
@@ -703,16 +616,16 @@
 
     <div class="stat-strip">
       <div>
-        <div class="stat-strip-label">Ages</div>
-        <div class="stat-strip-value">6 to 8 years</div>
+        <div class="stat-strip-label">Birth Years</div>
+        <div class="stat-strip-value">2018 and 2019</div>
       </div>
       <div>
         <div class="stat-strip-label">Season</div>
-        <div class="stat-strip-value">September to February</div>
+        <div class="stat-strip-value">Late August to late February or early March</div>
       </div>
       <div>
         <div class="stat-strip-label">Practices</div>
-        <div class="stat-strip-value">2 per week</div>
+        <div class="stat-strip-value">Mondays and Saturdays</div>
       </div>
       <div>
         <div class="stat-strip-label">Home Ice</div>
@@ -781,27 +694,38 @@
   <div class="div-section-inner">
     <div class="div-section-head reveal">
       <div class="section-label">Section 01</div>
-      <h2>Is this right <em>for my child?</em></h2>
-      <p>Three quick checks. If you can answer yes to all three, Mites is the right starting line.</p>
+      <h2>Who's <em>coaching.</em></h2>
+      <p>For 2026-27, the 8U Mites are led by Head Coach John Anderson, with assistant coaches Kyle Unruh, Kyle Lessard, Ryan Stephens, and David Semenyna.</p>
     </div>
 
-    <div class="criteria-grid reveal">
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">Age</div>
-        <h3>6 to 8 years old</h3>
-        <p>Mites covers ages six through eight at the start of the season. If your child is older, look at Squirts.</p>
+    <div class="coach-layout reveal">
+      <div class="coach-card">
+        <div class="coach-card-photo">
+          <a href="/board/" aria-label="John Anderson's bio on the Board page" style="display: block; width: 100%; height: 100%;">
+            <img src="/assets/board/john-anderson.jpg" alt="John Anderson and his family" style="object-position: top;" />
+          </a>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-card-eyebrow">Head Coach</div>
+          <div class="coach-card-name">John Anderson</div>
+          <p class="coach-card-role">Head Coach for Learn to Play &amp; Mites (8U). LYHA Board Member.</p>
+          <p class="coach-card-role" style="margin-top: 10px;"><a href="/board/" style="color: var(--green-bright); border-bottom: 1px solid var(--green-bright);">More about John on the Board page</a></p>
+        </div>
       </div>
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">Skating</div>
-        <h3>Can skate unassisted</h3>
-        <p>Your child needs to be able to move on the ice without holding the wall. They don't need to be polished. They need to be on their feet.</p>
-        <p style="margin-top: 12px;">If they're brand new to skating, we recommend Learn to Play first. It teaches the fundamentals before Mites picks up the puck.</p>
-      </div>
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">Background</div>
-        <h3>Most come from Learn to Play</h3>
-        <p>A few children come in with rec skating experience. The rest start with Learn to Play and graduate into Mites the following season.</p>
-      </div>
+
+      <blockquote class="coach-quote">
+        <p>My main objective as a coach is to make sure the players have fun and to grow their love for the game.</p>
+        <p>Our practices are designed to keep the players constantly moving and having fun while developing individual skills, with an emphasis on skating, passing, stick handling, and spatial awareness.</p>
+        <p>Beyond hockey skills, we strive to build a team-first culture where every player feels supported, encouraged, and part of the 8U family.</p>
+        <cite>Coach John Anderson, 2026-27 season sheet</cite>
+      </blockquote>
+    </div>
+
+    <p class="reveal" style="color: var(--bone-dim); font-size: 16px; line-height: 1.7; margin-top: 48px; max-width: 760px;">
+      The team details on this page come from Coach Anderson's 2026-27 season sheet. The full sheet is a three-page PDF.
+    </p>
+    <div class="hero-cta-row" style="margin-top: 28px;">
+      <a href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" class="btn-ghost" target="_blank" rel="noopener">Open the Season Sheet (PDF)</a>
     </div>
   </div>
 </section>
@@ -810,36 +734,29 @@
   <div class="div-section-inner">
     <div class="div-section-head reveal">
       <div class="section-label">Section 02</div>
-      <h2>What's the <em>commitment?</em></h2>
-      <p>Mites is a development division. No regular game schedule. A short jamboree calendar. Practice-heavy by design.</p>
+      <h2>Is this right <em>for my child?</em></h2>
+      <p>Three quick checks. If you can answer yes to all three, Mites is the right team.</p>
     </div>
 
-    <div class="stat-strip reveal">
-      <div>
-        <div class="stat-strip-label">Season</div>
-        <div class="stat-strip-value">September through February</div>
+    <div class="criteria-grid reveal">
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Birth Year</div>
+        <h3>Born in 2018 or 2019</h3>
+        <p>The 2026-27 team is primarily for players born in 2018 and 2019. Some players born in 2020 may also join, depending on player numbers and skill level.</p>
       </div>
-      <div>
-        <div class="stat-strip-label">Practices</div>
-        <div class="stat-strip-value">2 per week at LaHaye</div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Skating</div>
+        <h3>Can skate without help</h3>
+        <p>Your child needs to move on the ice without holding the wall. They don't need to be polished. They need to be on their feet.</p>
+        <p style="margin-top: 12px;">Not skating yet? Start with <a href="https://libertyclubsports.com/sports/2023/11/14/lahaye-ice-center/" target="_blank" rel="noopener">Learn to Skate at LaHaye Ice Center</a>. Learn to Play comes after that, then Mites.</p>
       </div>
-      <div>
-        <div class="stat-strip-label">Games</div>
-        <div class="stat-strip-value">0 (development focus)</div>
-      </div>
-      <div>
-        <div class="stat-strip-label">Jamborees</div>
-        <div class="stat-strip-value">About 3 per season</div>
-      </div>
-      <div>
-        <div class="stat-strip-label">Travel</div>
-        <div class="stat-strip-value">Mostly within 90 min</div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Background</div>
+        <h3>Learn to Play graduate</h3>
+        <p>Mites is for children who have come through <a href="/learn-to-play/">Learn to Play</a>, have a real interest in hockey, and want to keep building their skills.</p>
+        <p style="margin-top: 12px;">If your child already skates and has not done Learn to Play, ask us. We'll help you find the right place for them.</p>
       </div>
     </div>
-
-    <p style="color: var(--bone-dim); font-size: 16px; line-height: 1.7; margin-top: 36px; max-width: 760px;">
-      A jamboree is a half-day of hockey games at another rink. Typically 9 AM to 1 PM, at rinks one to three hours from Lynchburg. Mites do about three of these a season. They're the closest thing to "games" in this division, and they're the most travel a Mites family is asked to take on.
-    </p>
   </div>
 </section>
 
@@ -847,30 +764,41 @@
   <div class="div-section-inner">
     <div class="div-section-head reveal">
       <div class="section-label">Section 03</div>
-      <h2>Where to <em>get gear.</em></h2>
-      <p>Gear is the biggest first-time cost in hockey. Here's how most LYHA families handle it.</p>
+      <h2>What's the <em>commitment?</em></h2>
+      <p>Two practices a week at LaHaye and five to seven jamborees a season. The practice schedule below is tentative.</p>
     </div>
 
-    <div class="criteria-grid reveal">
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">First Choice</div>
-        <h3>LYHA donated gear</h3>
-        <p>We sometimes have donated used equipment for sale. Skates, helmets, pads. When gear is available, you can buy it with a donation to LYHA. We can't promise sizes or stock, so ask at registration before buying anything new.</p>
-        <div class="gear-meta">By donation &middot; Availability varies</div>
+    <div class="stat-strip reveal">
+      <div>
+        <div class="stat-strip-label">Season</div>
+        <div class="stat-strip-value">Late August to late February or early March</div>
       </div>
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">Used Gear</div>
-        <h3>Play It Again Sports</h3>
-        <p>The Roanoke store often has good prices on used youth hockey gear, including skates and pads.</p>
-        <p style="margin-top: 12px;"><a href="https://playitagainsports.com/locations/roanoke-va/" target="_blank" rel="noopener">playitagainsports.com</a></p>
-        <div class="gear-meta">~ 1 hour from Lynchburg</div>
+      <div>
+        <div class="stat-strip-label">Practices</div>
+        <div class="stat-strip-value">2 per week at LaHaye</div>
       </div>
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">New Gear</div>
-        <h3>Pure Hockey</h3>
-        <p>The closest brand-new hockey store. Located in Morrisville, just outside Raleigh. Worth the drive when your child has aged into proper-fitting gear.</p>
-        <p style="margin-top: 12px;"><a href="https://www.purehockey.com/storelocator.aspx?mkt_id=27" target="_blank" rel="noopener">purehockey.com</a></p>
-        <div class="gear-meta">~ 3 hours from Lynchburg</div>
+      <div>
+        <div class="stat-strip-label">Jamborees</div>
+        <div class="stat-strip-value">5 to 7 per season</div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Games</div>
+        <div class="stat-strip-value">4 v 4, at jamborees</div>
+      </div>
+      <div>
+        <div class="stat-strip-label">Travel</div>
+        <div class="stat-strip-value">Away rinks within 2.5 hours</div>
+      </div>
+    </div>
+
+    <div class="coach-meta reveal" style="margin-top: 56px; margin-bottom: 0;">
+      <div>
+        <div class="coach-meta-label">Mondays</div>
+        <div class="coach-meta-value">5:45 to 6:45 PM. Full ice for the first 30 minutes, then half ice shared with the 10U team.</div>
+      </div>
+      <div>
+        <div class="coach-meta-label">Saturday Mornings</div>
+        <div class="coach-meta-value">8:15 to 9:15 AM. Half ice, shared with the Learn to Play group.</div>
       </div>
     </div>
   </div>
@@ -880,16 +808,92 @@
   <div class="div-section-inner">
     <div class="div-section-head reveal">
       <div class="section-label">Section 04</div>
+      <h2>How <em>jamborees work.</em></h2>
+      <p>At 8U, games happen at jamborees. Several teams meet at one rink and play short games over about three hours.</p>
+    </div>
+
+    <div class="criteria-grid reveal">
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Format</div>
+        <h3>4 v 4 on a split rink</h3>
+        <p>The ice is split into two or three zones, so more than one game runs at a time. Each game is 4 v 4 plus goalies and lasts 12 to 16 minutes, depending on the host team.</p>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Game Day</div>
+        <h3>Play, rest, play again</h3>
+        <p>Around eight teams usually take part. Each team plays one or two games, takes a break in the locker room, then plays one or two more.</p>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Schedule</div>
+        <h3>5 to 7 a season</h3>
+        <p>The goal is five to seven jamborees, spread out through the season. Two are at home at LaHaye, usually 9:30 AM to 12:30 PM. Three to five are away, at rinks no more than 2.5 hours from Lynchburg.</p>
+        <p style="margin-top: 12px;">Away jamborees can start as early as 9:15 AM or as late as 4 PM.</p>
+      </div>
+    </div>
+
+    <p class="reveal" style="color: var(--bone-dim); font-size: 16px; line-height: 1.7; margin-top: 36px; max-width: 760px;">
+      Common opponents include the Roanoke Jr Dawgs, Richmond Generals, Hampton Roads Whalers, Carolina Jr Thunderbirds (Winston-Salem), Greensboro Stars, and Blue Ridge Pounce (Wytheville). Players are expected to take part in every home and away jamboree.
+    </p>
+  </div>
+</section>
+
+<section class="div-section alt">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 05</div>
+      <h2>Jerseys, goalies, <em>and Mites on Ice.</em></h2>
+      <p>What each player gets, and two things families ask about every season.</p>
+    </div>
+
+    <div class="criteria-grid reveal">
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Jerseys</div>
+        <h3>Two jerseys and game socks</h3>
+        <p>Each player receives one game jersey, one set of game socks, and one reversible practice jersey. Families give their top three jersey number choices. Orders go in during late May or early June so jerseys are ready for the start of the season.</p>
+        <p style="margin-top: 12px;">In past seasons, 20-inch socks have fit every player. The jersey and sock sizing guide is on page 2 of the <a href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" target="_blank" rel="noopener">season sheet</a>.</p>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Goalies</div>
+        <h3>Anyone can try goalie</h3>
+        <p>Every player can try playing goalie in practice if they want to. The team provides quick-change goalie pads that go on over regular hockey pads.</p>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-eyebrow">Mites on Ice</div>
+        <h3>A shift at a pro game</h3>
+        <p>The team expects to play a short Mites on Ice scrimmage, three to five minutes long, during the intermission of a Roanoke Dawgs professional game at the Berglund Center.</p>
+        <p style="margin-top: 12px;">The coaching staff has also asked the Washington Capitals about a similar event.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div-section ink">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal" style="margin-bottom: 0;">
+      <div class="section-label">Section 06</div>
+      <h2>Where to <em>get gear.</em></h2>
+      <p>Full hockey equipment is required. The gear list, where to buy used and new, and how LYHA donated gear works are all on the New to Hockey page.</p>
+      <div class="hero-cta-row" style="margin-top: 32px;">
+        <a href="/new-to-hockey/#gear" class="btn-ghost">See the Gear Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div-section alt">
+  <div class="div-section-inner">
+    <div class="div-section-head reveal">
+      <div class="section-label">Section 07</div>
       <h2>What it <em>costs.</em></h2>
     </div>
 
     <div class="cost-card reveal">
       <div class="cost-card-inner">
         <h3>Cost should not <em>be the reason a Lynchburg kid can't play.</em></h3>
-        <p>Current Mites season pricing is published with the registration link below. Tuition covers ice time, coaching, and USA Hockey and PVAHA registration. Jamboree fees are paid by families as the schedule firms up. We offer financial aid for families who need it. Ask any board member.</p>
+        <p>The 2026-27 Mites season costs $700, plus USA Hockey registration ($66). Jamboree fees are paid by families as the schedule firms up. We offer financial aid for families who need it. Ask any board member.</p>
         <div class="hero-cta-row" style="margin-bottom: 0;">
           <a href="#sign-up" class="btn-primary">
-            View Pricing &amp; Register
+            How to Join
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
           <a href="#contact-coach" class="btn-ghost">Ask About Financial Aid</a>
@@ -899,90 +903,12 @@
   </div>
 </section>
 
-<section class="div-section alt">
-  <div class="div-section-inner">
-    <div class="div-section-head reveal">
-      <div class="section-label">Section 05</div>
-      <h2>Who's <em>coaching.</em></h2>
-      <p>Mites are coached by experienced LYHA staff and <a href="https://www.liberty.edu/" target="_blank" rel="noopener">Liberty University</a> players who volunteer their time. For 2026-27, the 8U Mites team is led by Head Coach John Anderson, with assistant coaches Kyle Unruh, Kyle Lessard, Ryan Stephens, and David Semenyna.</p>
-    </div>
-
-    <div class="coach-card reveal" style="margin-bottom: 36px;">
-      <div class="coach-card-photo">
-        <a href="/board/" aria-label="John Anderson's bio on the Board page" style="display: block; width: 100%; height: 100%;">
-          <img src="/assets/board/john-anderson.jpg" alt="John Anderson and his family" style="object-position: top;" />
-        </a>
-      </div>
-      <div class="coach-card-body">
-        <div class="coach-card-eyebrow">Head Coach</div>
-        <div class="coach-card-name">John Anderson</div>
-        <p class="coach-card-role">Head Coach for Learn to Play &amp; Mites (8U). LYHA Board Member.</p>
-        <p class="coach-card-role" style="margin-top: 10px;"><a href="/board/" style="color: var(--green-bright); border-bottom: 1px solid var(--green-bright);">More about John on the Board page</a></p>
-      </div>
-    </div>
-
-    <div class="coach-meta reveal">
-      <div>
-        <div class="coach-meta-label">Head Coach</div>
-        <div class="coach-meta-value">John Anderson</div>
-      </div>
-      <div>
-        <div class="coach-meta-label">Assistant Coaches</div>
-        <div class="coach-meta-value">Kyle Unruh, Kyle Lessard, Ryan Stephens, David Semenyna</div>
-      </div>
-    </div>
-
-    <div class="div-section-head reveal" style="margin-top: 56px; margin-bottom: 24px;">
-      <div class="section-label">From Coach John Anderson</div>
-      <h3 style="font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); color: var(--bone); margin-top: 12px;">The full <em>season rundown.</em></h3>
-      <p>Coach Anderson put together a season info sheet covering team philosophy, cost, practice schedule, jamborees, jerseys, and more. Read it below, or open it in a new tab.</p>
-    </div>
-
-    <div class="coach-doc-viewer reveal">
-      <div class="coach-doc-viewer-bar">
-        <span class="coach-doc-viewer-bar-title">8U Mites &middot; 2026-2027 Season Information</span>
-        <div class="coach-doc-viewer-bar-actions">
-          <a class="btn-pdf" href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Open in new tab
-          </a>
-          <a class="btn-pdf" href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" download>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download PDF
-          </a>
-        </div>
-      </div>
-      <iframe
-        class="coach-doc-viewer-frame"
-        src="/assets/uploads/mites-8u-coach-info-2026-2027.pdf"
-        title="8U Mites 2026-2027 Season Information PDF viewer"
-        loading="lazy"
-        aria-label="8U Mites season information document viewer"
-      ></iframe>
-    </div>
-
-    <div class="coach-doc-fallback">
-      If the viewer does not load on your device, open the PDF in a new tab or download the file.
-      <a href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" target="_blank" rel="noopener">Open PDF in new tab</a> &middot;
-      <a href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" download>Download PDF</a>
-    </div>
-
-    <noscript>
-      <div class="coach-doc-fallback" style="display: block;">
-        Your browser needs JavaScript enabled to view the embedded PDF.
-        <a href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf">Download the 8U Mites season information PDF</a> or
-        <a href="/assets/uploads/mites-8u-coach-info-2026-2027.pdf" target="_blank" rel="noopener">open it in a new tab</a>.
-      </div>
-    </noscript>
-  </div>
-</section>
-
 <section class="div-section ink" id="sign-up">
   <div class="div-section-inner">
     <div class="div-section-head reveal">
-      <div class="section-label">Section 06</div>
-      <h2>How to <em>sign up.</em></h2>
-      <p>Mites is open enrollment. No tryouts. We send the registration link directly. Here's how it works.</p>
+      <div class="section-label">Section 08</div>
+      <h2>How to <em>join.</em></h2>
+      <p>The 2026-27 Mites season is underway. The next opportunity to play is Spring House League. More details are coming soon.</p>
     </div>
 
     <div class="steps reveal">
@@ -990,7 +916,7 @@
         <div class="step-num">01</div>
         <div class="step-body">
           <h4>Contact us</h4>
-          <p>Email us or use the contact form. Tell us your child's age. We'll confirm Mites is the right fit.</p>
+          <p>Email us or use the contact form. Tell us your child's age and skating experience. We'll tell you where they fit.</p>
         </div>
         <div class="step-meta">5 min</div>
       </div>
@@ -998,7 +924,7 @@
         <div class="step-num">02</div>
         <div class="step-body">
           <h4>Complete registration</h4>
-          <p>We'll send you the current SportsEngine link for this season. Create a family account and fill out the player form. Questions? Reply to our email.</p>
+          <p>When registration opens, we'll send you the current SportsEngine link. Create a family account and fill out the player form. Questions? Reply to our email.</p>
         </div>
         <div class="step-meta">~ 10 min</div>
       </div>
@@ -1006,9 +932,9 @@
         <div class="step-num">03</div>
         <div class="step-body">
           <h4>First practice</h4>
-          <p>September at LaHaye. We'll send a welcome note with the schedule, gear list, and how to ask about donated gear.</p>
+          <p>We'll send a welcome note with the schedule, gear list, and how to ask about donated gear.</p>
         </div>
-        <div class="step-meta">September</div>
+        <div class="step-meta">At LaHaye</div>
       </div>
     </div>
 
@@ -1024,43 +950,32 @@
 <section class="div-section alt">
   <div class="div-section-inner">
     <div class="div-section-head reveal">
-      <div class="section-label">Section 07</div>
+      <div class="section-label">Section 09</div>
       <h2>Mites <em>questions.</em></h2>
-      <p>Specific to this division. The <a href="/faq/" style="color: var(--green-bright); border-bottom: 1px solid var(--green-bright);">general FAQ</a> covers broader hockey questions.</p>
+      <p>Specific to this team. The <a href="/faq/" style="color: var(--green-bright); border-bottom: 1px solid var(--green-bright);">general FAQ</a> covers broader hockey questions.</p>
     </div>
 
     <div class="div-faq reveal">
       <div class="div-faq-item">
         <h4>My child has never skated. Should we sign up for Mites?</h4>
-        <p>Start with Learn to Play. Mites assumes children can already skate unassisted. Learn to Play is one season focused on building those fundamentals. Most LYHA players take that path before joining Mites.</p>
+        <p>Not yet. Mites assumes children can already skate without help. Start with <a href="https://libertyclubsports.com/sports/2023/11/14/lahaye-ice-center/" target="_blank" rel="noopener">Learn to Skate at LaHaye Ice Center</a>. Once your child is moving on their own, <a href="/learn-to-play/">Learn to Play</a> is the next step. Most LYHA players come into Mites from there.</p>
       </div>
       <div class="div-faq-item">
         <h4>Does my child need their own gear to start?</h4>
-        <p>Yes, full equipment is required. We sometimes have donated used gear you can buy with a donation, but sizes and stock aren't guaranteed. Ask when you register before buying new. Play It Again Sports in Roanoke is good for used gear and Pure Hockey in Morrisville (just outside Raleigh) is the closest place for brand-new equipment.</p>
+        <p>Yes, full equipment is required. We sometimes have donated used gear you can buy with a donation, but sizes and stock aren't guaranteed. Ask before buying new. The <a href="/new-to-hockey/#gear">gear guide</a> has the full list and where to buy.</p>
       </div>
       <div class="div-faq-item">
         <h4>What's a jamboree?</h4>
-        <p>A half-day of hockey games hosted at another rink. Typically 9 AM to 1 PM. Mites travel to rinks one to three hours from Lynchburg, about three times per season. They're the closest thing to a "game day" in this division.</p>
+        <p>Several 8U teams meet at one rink for about three hours. The ice is split into zones so more than one game runs at a time. Games are 4 v 4 plus goalies and last 12 to 16 minutes. Mites play five to seven jamborees a season.</p>
       </div>
       <div class="div-faq-item">
         <h4>Are there tryouts?</h4>
-        <p>No. Mites is open enrollment with a development focus. Every child who registers gets a spot.</p>
+        <p>No. Mites has no tryouts. The team is primarily for Learn to Play graduates born in 2018 and 2019. Some players born in 2020 may join, depending on player numbers and skill level.</p>
       </div>
       <div class="div-faq-item">
         <h4>Are games part of the season?</h4>
-        <p>Not regular ones. Mites focuses on practice and skill development. Jamborees are the only competitive play, and the format is friendly. The goal is learning, not winning.</p>
+        <p>Yes, at jamborees. There is no weekly game schedule. Each jamboree is a set of short 4 v 4 games against other 8U teams. Coach Anderson's main objective is for players to have fun and grow their love for the game.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="div-section ink">
-  <div class="div-section-inner">
-    <div class="next-card reveal">
-      <div class="next-card-eyebrow">The Path Forward</div>
-      <h3>Wondering <em>where this leads?</em></h3>
-      <p>The path from age six to sixteen takes shape one season at a time. See what each year looks like and how the program grows with your child.</p>
-      <a href="#" class="btn-ghost">See the Player Path 6 to 16</a>
     </div>
   </div>
 </section>
@@ -1099,6 +1014,7 @@
     <div class="footer-col">
       <h5>Programs</h5>
       <ul>
+        <li><a href="/new-to-hockey/">New to Hockey</a></li>
         <li><a href="/learn-to-play/">Learn to Play</a></li>
         <li><a href="/mites/">Mites (U8)</a></li>
         <li><a href="/squirts/">Squirts (U10)</a></li>

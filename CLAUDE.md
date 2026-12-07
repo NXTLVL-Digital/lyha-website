@@ -154,7 +154,7 @@ Rules that follow from it:
   Hockey). When a new season sheet arrives, update the page text and the PDF together.
   The practice schedule is labelled tentative, as the sheet has it.
 - **No birth years and no practice clock times in page copy (Jeff, 2026-12-07).** State
-  the age group (Mites: ages 5 to 8, confirmed by Jeff) instead of birth years, and practice days without
+  the age group (Mites: ages 6 to 8, confirmed by Jeff 2026-12-07) instead of birth years, and practice days without
   times. The season sheet PDF still carries both; that is the coach's document.
 - **Skating prerequisite, sitewide.** No page may say Learn to Play teaches skating from
   scratch. A child who is not skating yet is pointed to Learn to Skate at LaHaye.

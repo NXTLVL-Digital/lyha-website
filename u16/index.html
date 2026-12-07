@@ -190,15 +190,6 @@
     transition: opacity 0.2s ease;
   }
   .criteria-item p a:hover { opacity: 0.75; }
-  .criteria-item .gear-meta {
-    margin-top: 14px;
-    font-family: var(--athletic);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--bone-mute);
-  }
 
   .steps {
     display: grid;
@@ -311,48 +302,6 @@
     max-width: 780px;
   }
 
-  .next-card {
-    background: linear-gradient(135deg, var(--green) 0%, var(--forest) 100%);
-    border-radius: 4px;
-    padding: 64px 48px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .next-card-eyebrow {
-    font-family: var(--athletic);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--bone-dim);
-    margin-bottom: 18px;
-  }
-  .next-card h3 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(28px, 3.5vw, 44px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-  .next-card h3 em { font-style: italic; font-weight: 300; }
-  .next-card p {
-    color: var(--bone-dim);
-    font-size: 16px;
-    line-height: 1.6;
-    max-width: 540px;
-    margin: 0 auto 28px;
-  }
-  .next-card .btn-ghost {
-    border-color: rgba(244, 241, 234, 0.4);
-    background: rgba(244, 241, 234, 0.04);
-  }
-  .next-card .btn-ghost:hover {
-    background: rgba(244, 241, 234, 0.12);
-    border-color: var(--bone);
-  }
-
   @media (max-width: 900px) {
     .div-hero { padding: 110px 24px 70px; }
     .div-hero h1 { font-size: clamp(48px, 12vw, 80px); }
@@ -370,7 +319,6 @@
     .step-meta { display: none; }
     .step-body h4 { font-size: 21px; }
     .cost-card { padding: 40px 26px; }
-    .next-card { padding: 48px 24px; }
   }
   @media (max-width: 480px) {
     .div-hero { padding: 96px 18px 56px; }
@@ -428,6 +376,7 @@
     <div class="nav-item nav-has-dropdown">
       <a href="/#programs" class="nav-link-main">Programs</a>
       <div class="nav-dropdown" aria-label="Programs submenu">
+      <a href="/new-to-hockey/">New to Hockey</a>
       <a href="/learn-to-play/">Learn to Play</a>
       <a href="/mites/">Mites (U8)</a>
       <a href="/squirts/">Squirts (U10)</a>
@@ -470,7 +419,7 @@
 
     <div class="hero-cta-row" style="margin-bottom: 64px;">
       <a href="#sign-up" class="btn-primary">
-        Get Tryout Info for 2026-27
+        Get Tryout Info
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
       <a href="#contact-coach" class="btn-ghost">Talk to a Coach</a>
@@ -583,32 +532,12 @@
 
 <section class="div-section alt">
   <div class="div-section-inner">
-    <div class="div-section-head reveal">
+    <div class="div-section-head reveal" style="margin-bottom: 0;">
       <div class="section-label">Section 03</div>
       <h2>Where to <em>get gear.</em></h2>
-      <p>U16 players typically have their own gear. Here's where to replace or upgrade it.</p>
-    </div>
-
-    <div class="criteria-grid reveal">
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">First Choice</div>
-        <h3>LYHA donated gear</h3>
-        <p>We sometimes have donated used equipment for sale to new players coming into the program. When gear is available, you can buy it with a donation to LYHA. Sizes and stock aren't guaranteed at the older age groups, so earlier is better.</p>
-        <div class="gear-meta">By donation &middot; Availability varies</div>
-      </div>
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">Used Gear</div>
-        <h3>Play It Again Sports</h3>
-        <p>The Roanoke store carries used youth and adult hockey gear. Good for replacing a broken piece mid-season without paying full retail.</p>
-        <p style="margin-top: 12px;"><a href="https://playitagainsports.com/locations/roanoke-va/" target="_blank" rel="noopener">playitagainsports.com</a></p>
-        <div class="gear-meta">~ 1 hour from Lynchburg</div>
-      </div>
-      <div class="criteria-item">
-        <div class="criteria-eyebrow">New Gear</div>
-        <h3>Pure Hockey</h3>
-        <p>The closest store for brand-new hockey equipment. At U16, players are ready for adult-sized gear in most categories. Pure Hockey staff can help with sizing.</p>
-        <p style="margin-top: 12px;"><a href="https://www.purehockey.com/storelocator.aspx?mkt_id=27" target="_blank" rel="noopener">purehockey.com</a></p>
-        <div class="gear-meta">~ 3 hours from Lynchburg</div>
+      <p>U16 players typically have their own gear. The gear list, where to buy used and new, and how LYHA donated gear works are all on the New to Hockey page.</p>
+      <div class="hero-cta-row" style="margin-top: 32px;">
+        <a href="/new-to-hockey/#gear" class="btn-ghost">See the Gear Guide</a>
       </div>
     </div>
   </div>
@@ -659,7 +588,7 @@
     <div class="div-section-head reveal">
       <div class="section-label">Section 06</div>
       <h2>How to <em>get started.</em></h2>
-      <p>U16 has tryouts. The process is the same as Bantams. Here's how it works.</p>
+      <p>The 2026-27 season is underway. The next opportunity to play is Spring House League. More details are coming soon. For next season, U16 has tryouts. Here's how they work.</p>
     </div>
 
     <div class="steps reveal">
@@ -731,17 +660,6 @@
   </div>
 </section>
 
-<section class="div-section ink">
-  <div class="div-section-inner">
-    <div class="next-card reveal">
-      <div class="next-card-eyebrow">The Path Forward</div>
-      <h3>Wondering <em>where this leads?</em></h3>
-      <p>The path from age six to sixteen takes shape one season at a time. See what each year looks like and how the program grows with your child.</p>
-      <a href="#" class="btn-ghost">See the Player Path 6 to 16</a>
-    </div>
-  </div>
-</section>
-
 <section class="final-cta" id="contact-coach">
   <div class="final-cta-inner reveal">
     <div class="section-label section-label-center" style="justify-content: center;">Got Questions?</div>
@@ -776,6 +694,7 @@
     <div class="footer-col">
       <h5>Programs</h5>
       <ul>
+        <li><a href="/new-to-hockey/">New to Hockey</a></li>
         <li><a href="/learn-to-play/">Learn to Play</a></li>
         <li><a href="/mites/">Mites (U8)</a></li>
         <li><a href="/squirts/">Squirts (U10)</a></li>

@@ -149,10 +149,13 @@ Rules that follow from it:
   keeps a short "Where to get gear" section that links there, and FAQ answers link there
   too. Do not copy store details back onto program pages.
 - **The Mites page is built from the coach's season sheet**
-  (`/assets/uploads/mites-8u-coach-info-2026-2027.pdf`): staff, philosophy quote, birth
-  years, practice days and times, jamboree format, jerseys, goalies, Mites on Ice, and
-  cost ($700 plus $66 USA Hockey). When a new season sheet arrives, update the page text
-  and the PDF together. The practice schedule is labelled tentative, as the sheet has it.
+  (`/assets/uploads/mites-8u-coach-info-2026-2027.pdf`): staff, philosophy quote, practice
+  days, jamboree format, jerseys, goalies, Mites on Ice, and cost ($700 plus $66 USA
+  Hockey). When a new season sheet arrives, update the page text and the PDF together.
+  The practice schedule is labelled tentative, as the sheet has it.
+- **No birth years and no practice clock times in page copy (Jeff, 2026-12-07).** State
+  the age group (Mites: ages 6 to 8) instead of birth years, and practice days without
+  times. The season sheet PDF still carries both; that is the coach's document.
 - **Skating prerequisite, sitewide.** No page may say Learn to Play teaches skating from
   scratch. A child who is not skating yet is pointed to Learn to Skate at LaHaye.
 - **Registration wording (Jeff, 2026-12-04).** The 2026-27 season is underway. Pages say

@@ -132,6 +132,36 @@ a caption. Photos go in `assets/uploads/` (the CMS media folder). Only paths sta
 This is separate from `data/updates.json`, which stays org-wide news for the homepage band
 and `/updates/`. Team posts do not appear there.
 
+## New to Hockey page and the gear guide (added 2026-12-04)
+
+`/new-to-hockey/` is the one home for first-time-parent content: where a child starts
+(Learn to Skate, then Learn to Play, then a team by age), the gear list and where to buy
+it, cost in general terms, how signing up works, and plain definitions of hockey terms.
+Coach John Anderson (8U Mites) asked for this so team pages can be about the team; Jeff
+approved it on 2026-12-04. It sits first in the Programs nav dropdown and the footer
+Programs column on every page, and the homepage "New to Hockey? Start Here" button points
+to it.
+
+Rules that follow from it:
+
+- **Gear lives in one place.** The store cards (LYHA donated gear, Play It Again Sports,
+  Pure Hockey) and the gear list exist only at `/new-to-hockey/#gear`. Every program page
+  keeps a short "Where to get gear" section that links there, and FAQ answers link there
+  too. Do not copy store details back onto program pages.
+- **The Mites page is built from the coach's season sheet**
+  (`/assets/uploads/mites-8u-coach-info-2026-2027.pdf`): staff, philosophy quote, birth
+  years, practice days and times, jamboree format, jerseys, goalies, Mites on Ice, and
+  cost ($700 plus $66 USA Hockey). When a new season sheet arrives, update the page text
+  and the PDF together. The practice schedule is labelled tentative, as the sheet has it.
+- **Skating prerequisite, sitewide.** No page may say Learn to Play teaches skating from
+  scratch. A child who is not skating yet is pointed to Learn to Skate at LaHaye.
+- **Registration wording (Jeff, 2026-12-04).** The 2026-27 season is underway. Pages say
+  the next opportunity to play is Spring House League and that more details are coming
+  soon. Nothing else is known about Spring House League yet, so do not add dates, ages,
+  or cost until Jeff supplies them. Learn to Play keeps its own Session Updates block.
+- **No Player Path mentions for now (Jeff, 2026-12-04).** The "See the Player Path 6 to
+  16" cards were removed from Mites and U16. Do not add them back until that page exists.
+
 ## Phase 1 — status
 
 **Done:**
@@ -195,7 +225,7 @@ Target: 6 rows, each linking to a real division page. Also add a small "find you
 
 ## Phase 2 — outlook (don't build, but don't preclude)
 
-- **New to Hockey page** — comprehensive first-timer onboarding. Phase 1's "New to Hockey? Start Here" hero CTA currently points at Learn to Play; in phase 2 it swaps to this. No phase 1 design change needed.
+- ~~**New to Hockey page**~~ — built 2026-12-04 at `/new-to-hockey/`. See the section above.
 - **Player Progression page** — visual 6-to-16 pathway. Phase 1 has placeholder "What Comes Next" callouts on division pages that will resolve to this page.
 - **Season Info / tuition transparency** — phase 1 cost slot on division pages has placeholder copy; phase 2 drops the real tuition table into the same slot.
 - **Staff Directory** — expansion of Our Board page with full bios, coaching backgrounds, photos.
